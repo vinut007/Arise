@@ -1,0 +1,44 @@
+[package]
+name = "edupro-api"
+version = "0.1.0"
+edition = "2021"
+description = "EduPro multi-college education & examination platform API"
+
+[dependencies]
+axum = "0.8"
+tokio = { version = "1", features = ["full"] }
+sqlx = { version = "0.8", features = [
+    "runtime-tokio-rustls",
+    "postgres",
+    "chrono",
+    "uuid",
+    "migrate",
+    "json",
+] }
+tower-http = { version = "0.6", features = ["cors", "trace", "limit", "compression-gzip"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+anyhow = "1"
+thiserror = "2"
+dotenvy = "0.15"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+
+# --- identity -------------------------------------------------------------
+# argon2 is pure Rust (no C linker needed) and Argon2id is the OWASP-
+# recommended password KDF. Session tokens are 256-bit random values stored
+# only as SHA-256 hashes, so a database leak cannot be replayed.
+argon2 = { version = "0.5", features = ["password-hash", "rand"] }
+rand = "0.8"
+sha2 = "0.10"
+
+[profile.dev]
+# Keep dev builds fast on modest machines
+debug = 1
+
+[profile.release]
+opt-level = 2
+lto = "thin"
+strip = true

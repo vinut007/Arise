@@ -1,0 +1,447 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   EduPro design system v3 — modern university SaaS (Linear / Stripe grade)
+   navy #243C83 · background #F7F8FA · text #172033 · Inter · 10–14px radii
+   Class-based dark mode with CSS-variable theming.
+   ========================================================================== */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* EduPro Stitch design system — light */
+  --bg: #faf8ff;
+  --surface: #ffffff;
+  --surface-2: #f4f3fa;
+  --ink: #1a1b20;
+  --ink-muted: #444651;
+  --line: #c5c6d2;
+  --brand: #243c83;
+  --brand-strong: #05246c;
+  --brand-soft: #dce1ff;
+  --success: #15803d;
+  --warning: #b45309;
+  --danger: #ba1a1a;
+  --ring: #243c83;
+}
+
+.dark {
+  /* EduPro Stitch design system — dark */
+  --bg: #121318;
+  --surface: #1a1b20;
+  --surface-2: #1e1f24;
+  --ink: #e3e1e8;
+  --ink-muted: #c5c6d2;
+  --line: #444651;
+  --brand: #b5c4ff;
+  --brand-strong: #dce1ff;
+  --brand-soft: #24305c;
+  --success: #6ee7a0;
+  --warning: #fbbf24;
+  --danger: #ffb4ab;
+  --ring: #b5c4ff;
+}
+
+@theme inline {
+  --font-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-splinemono), ui-monospace, SFMono-Regular, monospace;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+  }
+  ::selection {
+    background: var(--brand);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+/* ---------- typography ---------- */
+.font-display {
+  font-family: var(--font-display);
+}
+.kicker {
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brand);
+}
+/* Stitch label style inside the app shell: sentence case, quiet. */
+.tab-enter .kicker {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink-muted);
+}
+/* Stitch headings are 600 weight — soften the extra-bold utilities in-app. */
+.tab-enter .font-extrabold,
+.tab-enter .font-black {
+  font-weight: 600;
+}
+/* Legacy screens: sentence-case micro labels and Stitch's 8px card radius. */
+.tab-enter .uppercase {
+  text-transform: none;
+  letter-spacing: 0;
+}
+.tab-enter .rounded-xl,
+.tab-enter .rounded-2xl {
+  border-radius: 0.5rem;
+}
+.gradient-text {
+  background: linear-gradient(92deg, #243c83 0%, #3b5bdb 55%, #7aa2f7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.dark .gradient-text {
+  background: linear-gradient(92deg, #b3c4f5 0%, #93a5e8 55%, #7aa2f7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* ---------- surfaces ---------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  transition:
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+.card-hover:hover {
+  border-color: color-mix(in srgb, var(--brand) 45%, var(--line));
+}
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+}
+.glass {
+  background: color-mix(in srgb, var(--surface) 96%, transparent);
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+}
+
+/* subtle dotted grid used behind hero / auth pages */
+.bg-grid {
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    color-mix(in srgb, var(--ink) 10%, transparent) 1px,
+    transparent 0
+  );
+  background-size: 28px 28px;
+}
+.hero-glow {
+  background:
+    radial-gradient(52rem 26rem at 50% -8rem, color-mix(in srgb, #243c83 18%, transparent), transparent 70%),
+    radial-gradient(36rem 22rem at 88% 8rem, color-mix(in srgb, #3b5bdb 12%, transparent), transparent 70%),
+    radial-gradient(36rem 22rem at 8% 12rem, color-mix(in srgb, #7aa2f7 10%, transparent), transparent 70%);
+}
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.25rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: 0.375rem;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.1rem;
+  white-space: nowrap;
+  transition:
+    background-color 0.12s ease-out,
+    color 0.12s ease-out,
+    border-color 0.12s ease-out,
+    opacity 0.12s ease-out;
+  cursor: pointer;
+  user-select: none;
+}
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: var(--brand-strong);
+  color: #ffffff;
+}
+.btn-primary:hover {
+  background: var(--brand);
+}
+.dark .btn-primary {
+  color: #0e2a72;
+}
+.btn-secondary {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.btn-secondary:hover {
+  background: var(--surface-2);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--ink-muted);
+}
+.btn-ghost:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.btn-danger {
+  background: color-mix(in srgb, var(--danger) 10%, var(--surface));
+  color: var(--danger);
+}
+.btn-danger:hover {
+  background: color-mix(in srgb, var(--danger) 18%, var(--surface));
+}
+
+/* ---------- badges & chips ---------- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border-radius: 999px;
+  border: none;
+  background: var(--surface-2);
+  color: var(--ink-muted);
+  padding: 0.2rem 0.6rem;
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.chip-brand {
+  background: color-mix(in srgb, var(--brand) 16%, var(--surface));
+  color: var(--brand-strong);
+}
+.dark .chip-brand {
+  color: var(--brand);
+}
+.chip-success {
+  background: color-mix(in srgb, var(--success) 15%, var(--surface));
+  color: var(--success);
+}
+.chip-warning {
+  background: color-mix(in srgb, var(--warning) 15%, var(--surface));
+  color: var(--warning);
+}
+.chip-danger {
+  background: color-mix(in srgb, var(--danger) 12%, var(--surface));
+  color: var(--danger);
+}
+
+/* ---------- forms ---------- */
+.input {
+  width: 100%;
+  border-radius: 0.375rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 0.55rem 0.8rem;
+  font-size: 0.82rem;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.input::placeholder {
+  color: color-mix(in srgb, var(--ink-muted) 70%, transparent);
+}
+.input:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 18%, transparent);
+}
+.label {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 0.35rem;
+}
+.select {
+  appearance: none;
+  border-radius: 0.375rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 0.5rem 2.1rem 0.5rem 0.8rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23444651' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  cursor: pointer;
+}
+.select:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 18%, transparent);
+}
+
+/* ---------- skeletons ---------- */
+.skeleton {
+  border-radius: 0.6rem;
+  background: color-mix(in srgb, var(--ink) 8%, var(--surface-2));
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+@keyframes shimmer {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ---------- motion ---------- */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.fade-up {
+  animation: fade-up 0.6s cubic-bezier(0.22, 0.8, 0.28, 1) both;
+}
+@keyframes tab-enter {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.tab-enter {
+  animation: tab-enter 0.28s cubic-bezier(0.22, 0.8, 0.28, 1) both;
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.pop-in {
+  animation: pop-in 0.22s cubic-bezier(0.22, 0.8, 0.28, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fade-up,
+  .pop-in,
+  .tab-enter,
+  .skeleton {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ---------- monogram tiles ---------- */
+.monogram {
+  display: grid;
+  place-items: center;
+  border-radius: 0.9rem;
+  background: linear-gradient(135deg, #243c83 0%, #35549f 60%, #3b5bdb 100%);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.25),
+    0 6px 16px -8px rgb(36 60 131 / 0.55);
+}
+
+/* ---------- rank medals ---------- */
+.medal {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #0f172a;
+  border: 2px solid rgb(15 23 42 / 0.08);
+  box-shadow: inset 0 2px 4px rgb(255 255 255 / 0.45);
+}
+.medal-1 {
+  background: radial-gradient(circle at 32% 28%, #fde68a, #f59e0b 72%);
+}
+.medal-2 {
+  background: radial-gradient(circle at 32% 28%, #f1f5f9, #94a3b8 72%);
+}
+.medal-3 {
+  background: radial-gradient(circle at 32% 28%, #fed7aa, #d97706 72%);
+}
+
+/* ---------- meter ---------- */
+.meter {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.meter > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #243c83, #5b7fe8);
+}
+
+/* ---------- scrollbars (dashboards) ---------- */
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--ink) 18%, transparent) transparent;
+}
+.scrollbar-thin::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--ink) 16%, transparent);
+  border-radius: 999px;
+}

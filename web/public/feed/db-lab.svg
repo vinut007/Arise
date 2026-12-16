@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Database schema wall illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#062a2b"/>
+      <stop offset="1" stop-color="#12665f"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.07"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <g stroke="#7ff0d4" stroke-opacity="0.25" stroke-width="2">
+    <path d="M0 620 C 300 540, 500 700, 1200 600" fill="none"/>
+    <path d="M0 660 C 320 590, 560 740, 1200 650" fill="none"/>
+  </g>
+  <g font-family="Spline Sans Mono, Consolas, monospace" font-size="22" fill="#c9fff1">
+    <g transform="translate(120 330)">
+      <rect width="300" height="250" rx="14" fill="url(#card)" stroke="#7ff0d4" stroke-opacity="0.45"/>
+      <rect width="300" height="46" rx="14" fill="#0b4a45"/>
+      <text x="20" y="31" font-weight="700" fill="#eafffa">STUDENTS</text>
+      <text x="20" y="90">student_id  PK</text>
+      <text x="20" y="128">roll_no</text>
+      <text x="20" y="166">full_name</text>
+      <text x="20" y="204">class_id    FK</text>
+    </g>
+    <g transform="translate(480 300)">
+      <rect width="300" height="250" rx="14" fill="url(#card)" stroke="#7ff0d4" stroke-opacity="0.45"/>
+      <rect width="300" height="46" rx="14" fill="#0b4a45"/>
+      <text x="20" y="31" font-weight="700" fill="#eafffa">ENROLLMENTS</text>
+      <text x="20" y="90">enrollment_id PK</text>
+      <text x="20" y="128">student_id    FK</text>
+      <text x="20" y="166">course_id     FK</text>
+      <text x="20" y="204">semester</text>
+    </g>
+    <g transform="translate(840 330)">
+      <rect width="250" height="210" rx="14" fill="url(#card)" stroke="#7ff0d4" stroke-opacity="0.45"/>
+      <rect width="250" height="46" rx="14" fill="#0b4a45"/>
+      <text x="20" y="31" font-weight="700" fill="#eafffa">COURSES</text>
+      <text x="20" y="90">course_id PK</text>
+      <text x="20" y="128">code</text>
+      <text x="20" y="166">title</text>
+    </g>
+  </g>
+  <g stroke="#7ff0d4" stroke-width="3" fill="none">
+    <path d="M420 455 H470"/>
+    <path d="M780 430 H830"/>
+  </g>
+  <g fill="#7ff0d4">
+    <circle cx="445" cy="455" r="6"/>
+    <circle cx="805" cy="430" r="6"/>
+  </g>
+  <text x="120" y="150" font-family="Inter, system-ui, sans-serif" font-size="30" font-weight="600" fill="#bffced" letter-spacing="3">LAB 302 - DBMS</text>
+  <text x="120" y="230" font-family="Inter, system-ui, sans-serif" font-size="66" font-weight="700" fill="#ffffff">Normalized schema wall</text>
+  <text x="120" y="710" font-family="Inter, system-ui, sans-serif" font-size="26" fill="#bffced">Review your corrections with the TA before Friday.</text>
+</svg>

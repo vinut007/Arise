@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Internship drive announcement">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3a2405"/>
+      <stop offset="0.6" stop-color="#8a5a12"/>
+      <stop offset="1" stop-color="#e8b45a"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff6e6" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#ffe9c4" stop-opacity="0.85"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <g opacity="0.22" stroke="#fff3d6" stroke-width="2" fill="none">
+    <circle cx="980" cy="150" r="120"/>
+    <circle cx="980" cy="150" r="190"/>
+    <circle cx="980" cy="150" r="260"/>
+    <path d="M0 560 C 260 520, 420 640, 700 560 S 1080 500, 1200 560"/>
+  </g>
+  <g transform="translate(120 300)">
+    <rect width="420" height="300" rx="18" fill="url(#panel)"/>
+    <rect x="36" y="48" width="348" height="8" rx="4" fill="#e2b15f"/>
+    <rect x="36" y="84" width="260" height="8" rx="4" fill="#e9c287"/>
+    <rect x="36" y="120" width="300" height="8" rx="4" fill="#e9c287"/>
+    <g transform="translate(36 176)">
+      <rect width="92" height="64" rx="10" fill="#8a5a12"/>
+      <rect x="26" y="-14" width="40" height="20" rx="8" fill="none" stroke="#8a5a12" stroke-width="7"/>
+      <rect x="12" y="22" width="68" height="8" rx="4" fill="#f5d9a6"/>
+    </g>
+    <text x="152" y="204" font-family="Inter, system-ui, sans-serif" font-size="24" font-weight="600" fill="#6b440c">Placement desk</text>
+    <text x="152" y="236" font-family="Spline Sans Mono, Consolas, monospace" font-size="18" fill="#8a5a12">Winter 2026 drive</text>
+  </g>
+  <text x="600" y="210" font-family="Inter, system-ui, sans-serif" font-size="30" font-weight="600" fill="#ffe9be" letter-spacing="3">CAREER CELL</text>
+  <text x="600" y="300" font-family="Inter, system-ui, sans-serif" font-size="72" font-weight="700" fill="#ffffff">Winter internship</text>
+  <text x="600" y="380" font-family="Inter, system-ui, sans-serif" font-size="72" font-weight="700" fill="#ffe9be">drive is open</text>
+  <text x="600" y="450" font-family="Inter, system-ui, sans-serif" font-size="28" fill="#fff3d6">Pre-final and final-year students can register now.</text>
+  <text x="600" y="720" font-family="Spline Sans Mono, Consolas, monospace" font-size="22" fill="#ffe9be">Aptitude round - 18 Dec - Seminar hall</text>
+</svg>

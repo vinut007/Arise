@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Tech fest stage with lights and confetti">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1b4d"/>
+      <stop offset="0.55" stop-color="#243c83"/>
+      <stop offset="1" stop-color="#5b4bd6"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.15" r="0.7">
+      <stop offset="0" stop-color="#8ea6ff" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#8ea6ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <rect width="1200" height="800" fill="url(#glow)"/>
+  <g opacity="0.5">
+    <polygon points="210,0 330,0 520,800 330,800" fill="url(#beam)"/>
+    <polygon points="870,0 990,0 900,800 700,800" fill="url(#beam)"/>
+    <polygon points="560,0 640,0 680,800 540,800" fill="url(#beam)"/>
+  </g>
+  <g fill="#ffffff" opacity="0.85">
+    <rect x="150" y="150" width="10" height="20" rx="2" transform="rotate(18 155 160)"/>
+    <rect x="1010" y="120" width="9" height="18" rx="2" transform="rotate(-22 1014 129)"/>
+    <rect x="880" y="250" width="8" height="16" rx="2" fill="#ffd479" transform="rotate(12 884 258)"/>
+    <rect x="300" y="260" width="8" height="16" rx="2" fill="#8ef2d0" transform="rotate(-15 304 268)"/>
+    <circle cx="1080" cy="300" r="5" fill="#ffd479"/>
+    <circle cx="230" cy="340" r="4" fill="#8ef2d0"/>
+  </g>
+  <g>
+    <rect x="120" y="520" width="960" height="14" rx="7" fill="#0a1233" opacity="0.7"/>
+    <rect x="200" y="534" width="800" height="180" rx="12" fill="#0a1233" opacity="0.5"/>
+    <circle cx="600" cy="420" r="120" fill="#101d4a" stroke="#8ea6ff" stroke-opacity="0.55" stroke-width="3"/>
+    <path d="M540 360h60v120h-60z" fill="#8ea6ff"/>
+    <path d="M610 340h60v140h-60z" fill="#b9c6ff"/>
+    <path d="M680 380h60v100h-60z" fill="#7d8ff0"/>
+  </g>
+  <text x="120" y="120" font-family="Inter, system-ui, sans-serif" font-size="30" font-weight="600" fill="#dce4ff" letter-spacing="4">SUNRISE COLLEGE</text>
+  <text x="120" y="210" font-family="Inter, system-ui, sans-serif" font-size="76" font-weight="700" fill="#ffffff">Tech Fest 2026</text>
+  <text x="120" y="270" font-family="Inter, system-ui, sans-serif" font-size="30" fill="#c3cdf5">Day one - department expo and lab demos</text>
+  <text x="120" y="712" font-family="Spline Sans Mono, Consolas, monospace" font-size="24" fill="#c3cdf5">BCA II Year A - second place</text>
+</svg>

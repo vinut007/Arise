@@ -1,0 +1,27 @@
+# Rust
+backend/target/
+
+# Local archives (never commit)
+backend.zip
+*.zip
+
+# Toolchains (downloaded locally, not part of the app)
+tools/
+
+# Node
+node_modules/
+web/dist/
+
+# Env & secrets
+.env
+*.local
+
+# Media storage (local dev uploads)
+storage/uploads/
+storage/exports/
+
+# OS / editor
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/

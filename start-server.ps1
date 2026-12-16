@@ -1,0 +1,1 @@
+Start-Process -FilePath "C:\Arise\backend\target\debug\edupro-api.exe" -NoNewWindow
