@@ -1,0 +1,35 @@
+# Render Blueprint — EduPro API (100% free tier)
+# Docs: https://render.com/docs/blueprint-spec
+#
+# The browser never talks to this service directly: the Next.js app on
+# Vercel proxies /api/* here via the next.config.ts rewrite (same-origin,
+# no CORS needed for cookies). Set ALLOWED_ORIGINS to the Vercel URL for
+# the rare direct cross-origin call.
+#
+# Env vars marked sync:false are entered once in the Render dashboard
+# after the database and frontend exist (see docs/DEPLOYMENT.md §2).
+services:
+  - type: web
+    name: arise-api
+    runtime: rust
+    rootDir: backend
+    branch: main
+    plan: free # 0.1 CPU / 512 MB — $0 forever, no credit card
+    # --jobs 2 keeps peak memory inside the 512 MB free limit during builds.
+    buildCommand: cargo build --release --locked --jobs 2
+    startCommand: ./target/release/edupro-api
+    healthCheckPath: /api/v1/health
+    envVars:
+      # Neon pooled connection string (docs/DEPLOYMENT.md §2.1)
+      - key: DATABASE_URL
+        sync: false
+      # Vercel frontend origin, e.g. https://arise.vercel.app
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: RUST_LOG
+        value: edupro_api=info,tower_http=info
+      # PORT is injected by Render automatically; the API binds to it
+      # (config.rs falls back from BIND_ADDR -> PORT -> 127.0.0.1:3001).
+      # Migrations run automatically on boot (sqlx::migrate! in main.rs),
+      # so the first start against an empty Neon database creates the
+      # full schema and demo seed data.

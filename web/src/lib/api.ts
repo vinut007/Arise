@@ -4,7 +4,18 @@
  * graceful "unavailable" state instead of crashing.
  */
 
-const API = process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:3001";
+// Base URL for the public API.
+// - Browser: "" → relative /api/* → the next.config.ts rewrite proxies to
+//   the backend, so every request is same-origin (no CORS, cookies stay
+//   HttpOnly and never readable from JS).
+// - Server (RSC pages, sitemap): fetch() needs an absolute URL → API_ORIGIN
+//   (the same variable the rewrite uses), falling back to the local dev API.
+// NEXT_PUBLIC_API_URL, when set, overrides both.
+const API =
+  process.env.NEXT_PUBLIC_API_URL ??
+  (typeof window === "undefined"
+    ? process.env.API_ORIGIN ?? "http://127.0.0.1:3001"
+    : "");
 
 export type Paginated<T> = {
   items: T[];

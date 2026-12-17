@@ -39,24 +39,39 @@
 
 ### 2.2 Render — API (5 min)
 
+**Fast path (recommended):** the repo root now contains a `render.yaml` blueprint.
+
 1. Sign up at <https://dashboard.render.com> with GitHub (no credit card).
-2. **New → Web Service** → import `vinut007/Arise` → settings:
-   | Field | Value |
-   |---|---|
-   | Root directory | `backend` |
-   | Runtime | `Rust` (or build command below if prompted) |
-   | Build command | `cargo build --release --locked` |
-   | Start command | `./target/release/edupro-api` |
-   | Instance type | **Free** (512 MB) |
-3. **Environment** (Env tab):
-   | Key | Value |
-   |---|---|
-   | `DATABASE_URL` | Neon pooled URL from §2.1 |
-   | `BIND_ADDR` | `0.0.0.0:10000` (Render routes traffic to port 10000) |
-   | `ALLOWED_ORIGINS` | `https://<your-app>.vercel.app` |
-   | `RUST_LOG` | `edupro_api=info,tower_http=info` |
-4. Create → first build takes ~5–8 min → note the URL `https://<name>.onrender.com`.
+2. **New → Blueprint** → import `vinut007/Arise` → Render reads `render.yaml` and
+   creates the service with the correct root directory (`backend`), build command
+   (`cargo build --release --locked --jobs 2`), start command, and health check.
+3. Add the two prompted env vars when asked (they are `sync: false` in the blueprint):
+   `DATABASE_URL` (Neon pooled URL from §2.1) and `ALLOWED_ORIGINS`
+   (`https://<your-app>.vercel.app` — or add it later, it only affects direct
+   cross-origin calls; the normal flow goes through the Vercel proxy).
+4. Create → first build takes ~5–15 min → note the URL `https://<name>.onrender.com`.
 5. Smoke test: `https://<name>.onrender.com/api/v1/health` → `{"status":"ok"}`.
+
+**Manual path** (if you prefer not to use the blueprint): **New → Web Service** →
+import `vinut007/Arise` → settings:
+
+| Field | Value |
+|---|---|
+| Root directory | `backend` |
+| Runtime | `Rust` |
+| Build command | `cargo build --release --locked --jobs 2` |
+| Start command | `./target/release/edupro-api` |
+| Health check path | `/api/v1/health` |
+| Instance type | **Free** (0.1 CPU / 512 MB) |
+
+Environment (Env tab): `DATABASE_URL`, `ALLOWED_ORIGINS`, and
+`RUST_LOG=edupro_api=info,tower_http=info`. `PORT` is injected by Render —
+the API binds to it automatically (`config.rs`: `BIND_ADDR` → `PORT` → `127.0.0.1:3001`).
+
+> ⚠ If the free build dies with an out-of-memory or timeout error, switch the build
+> command to `cargo build --locked --jobs 1` and the start command to
+> `./target/debug/edupro-api` (a debug-profile build compiles ~3× faster and fits
+> comfortably in 512 MB; slightly slower responses, fine for a demo).
 
 > ⚠ Render's free Postgres **expires after 30 days** — that is why Neon (permanent) is the
 > database and Render only runs the API.
@@ -69,7 +84,12 @@
    |---|---|
    | Root Directory | `web` |
    | Framework preset | Next.js (auto-detected) |
-3. **Environment variable**: `API_ORIGIN=https://<name>.onrender.com` (from §2.2).
+3. **Environment variables** (Project → Settings → Environment Variables):
+   | Key | Value | Required |
+   |---|---|---|
+   | `API_ORIGIN` | `https://<name>.onrender.com` (from §2.2) | **yes** — used by the `/api/*` rewrite *and* by server-side data fetches |
+   | `NEXT_PUBLIC_SITE_URL` | `https://<project>.vercel.app` | optional — canonical URLs in `sitemap.ts`/`robots.ts` |
+   | `NEXT_PUBLIC_API_URL` | *(leave unset)* | the client then calls `/api/...` relative → same-origin proxy |
 4. Deploy → `https://<project>.vercel.app`.
 5. Re-run smoke test through the proxy: `https://<project>.vercel.app/api/v1/health`.
 
@@ -88,10 +108,12 @@ on push to `main`. No manual deploys needed after first setup.
 | Variable | Where | Purpose |
 |---|---|---|
 | `DATABASE_URL` | Render | Postgres connection (Neon pooled, `sslmode=require`) |
-| `BIND_ADDR` | Render | `0.0.0.0:10000` — the port Render forwards to |
 | `ALLOWED_ORIGINS` | Render | CORS allowlist; comma-separated, e.g. `https://x.vercel.app,http://localhost:3000` |
 | `RUST_LOG` | Render | `edupro_api=info,tower_http=info` |
-| `API_ORIGIN` | Vercel | Backend base URL used by the `/api/*` rewrite |
+| `PORT` | Render (auto) | Injected by Render; the API binds to it (`BIND_ADDR` is an optional local override) |
+| `API_ORIGIN` | Vercel | Backend base URL — used by the `/api/*` rewrite **and** by server-side fetches in `web/src/lib/api.ts` |
+| `NEXT_PUBLIC_SITE_URL` | Vercel (optional) | Canonical origin for `sitemap.ts` / `robots.ts` |
+| `NEXT_PUBLIC_API_URL` | leave unset | When unset, the browser calls `/api/...` relative → same-origin proxy (no CORS) |
 | `cookie_secure()` | code (auto) | Session cookies get `Secure` automatically when served over HTTPS |
 
 Local dev is unchanged: `.env` + `npm run dev` + API on `127.0.0.1:3001`.
